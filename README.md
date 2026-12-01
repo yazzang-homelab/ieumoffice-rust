@@ -16,6 +16,25 @@
 
 ---
 
+## 다운로드 (Releases: Windows / Linux / macOS)
+
+[**최신 릴리즈 내려받기 (GitHub Releases)**](https://github.com/yazzang-homelab/ieumoffice-rust/releases/latest)
+
+각 플랫폼 설치 파일에는 검증된 Rust (`napi-rs`) `.node` 네이티브 애드온 3종이 `resources/fast-anything/`에 기본 내장되어 있습니다.
+
+| 플랫폼 | 설치 파일 / 패키지 | 독립 애드온 아카이브 |
+|---|---|---|
+| **Windows (x64)** | `IeumOffice-Setup-*.exe` (NSIS 설치 파일) | `ieumoffice-rust-addons-win32-x64.zip` |
+| **Linux (x64)** | `IeumOffice-*.AppImage`, `ieumoffice_*_amd64.deb`, `ieumoffice-*.x86_64.rpm` | `ieumoffice-rust-addons-linux-x64.tar.gz` |
+| **macOS (Apple Silicon)** | `IeumOffice-*-arm64.dmg` | `ieumoffice-rust-addons-darwin-universal.tar.gz` |
+| **macOS (Intel x64)** | `IeumOffice-*-x64.dmg` | `ieumoffice-rust-addons-darwin-universal.tar.gz` |
+| **무결성 검증** | `SHA256SUMS.txt` | — |
+
+> **macOS 실행 안내**: 상류 프로젝트와 동일하게 ad-hoc 서명(미공증) 빌드입니다. 첫 실행 시 앱 아이콘을 우클릭 → **열기**(또는 **시스템 설정 → 개인정보 보호 및 보안 → 확인 없이 열기**)하거나 터미널에서 `xattr -cr /Applications/IeumOffice.app`를 실행하세요.  
+> **원본 JS 폴백**: 실행 시 `FAST_ANYTHING_DISABLE=1` 환경 변수를 지정하면 내장 Rust 애드온을 건너뛰고 원본 JavaScript로 동작합니다.
+
+---
+
 ## 1. 전체 워크로드 전/후 벤치마크 (`fast-anything bench`)
 
 - 측정 대상: [`scripts/fast-anything-workload.ts`](scripts/fast-anything-workload.ts) (실제 `.docx`/`.pptx` 픽스처 파싱·저장·슬라이드 렌더 + 다단락 한영 문서 비교 15회, 고정 타임스탬프 및 결정론적 출력)

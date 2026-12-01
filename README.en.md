@@ -16,6 +16,25 @@ This repository documents V8 CPU profiling and targeted Rust (`napi-rs`) bottlen
 
 ---
 
+## Downloads (Releases: Windows / Linux / macOS)
+
+[**Download Latest Release (GitHub Releases)**](https://github.com/yazzang-homelab/ieumoffice-rust/releases/latest)
+
+Every desktop installer bundles the 3 verified Rust (`napi-rs`) `.node` native addons inside `resources/fast-anything/` out of the box.
+
+| Platform | Desktop Installers | Standalone Addons Archive |
+|---|---|---|
+| **Windows (x64)** | `IeumOffice-Setup-*.exe` (NSIS installer) | `ieumoffice-rust-addons-win32-x64.zip` |
+| **Linux (x64)** | `IeumOffice-*.AppImage`, `ieumoffice_*_amd64.deb`, `ieumoffice-*.x86_64.rpm` | `ieumoffice-rust-addons-linux-x64.tar.gz` |
+| **macOS (Apple Silicon)** | `IeumOffice-*-arm64.dmg` | `ieumoffice-rust-addons-darwin-universal.tar.gz` |
+| **macOS (Intel x64)** | `IeumOffice-*-x64.dmg` | `ieumoffice-rust-addons-darwin-universal.tar.gz` |
+| **Checksums** | `SHA256SUMS.txt` | — |
+
+> **macOS note**: Installers are ad-hoc signed and unnotarized (matching upstream). On first launch, right-click → **Open** (or **System Settings → Privacy & Security → Open Anyway**), or run `xattr -cr /Applications/IeumOffice.app`.  
+> **Rollback**: Set `FAST_ANYTHING_DISABLE=1` at launch to bypass the bundled Rust addons and fall back to original JavaScript.
+
+---
+
 ## 1. End-to-End Workload Benchmark (`fast-anything bench`)
 
 - **Workload**: [`scripts/fast-anything-workload.ts`](scripts/fast-anything-workload.ts) — parses and saves real `.docx` / `.pptx` fixtures, builds slide render trees, and runs 15 rounds of Korean + English multi-section `compareDocuments` with a fixed timestamp and deterministic output counters.
