@@ -1,0 +1,67 @@
+{
+  "measuredAt": "2026-12-01T01:47:33.337Z",
+  "node": "v22.23.5",
+  "platform": "linux-x64",
+  "scenarios": [
+    {
+      "id": "docx_compare_medium",
+      "nameEn": "DOCX Redline Compare (248 paras × 10)",
+      "nameKo": "DOCX 문서 비교 (248문단 × 10회)",
+      "detail": "8 sections, KO+EN text, unanchored edit blocks",
+      "rounds": 7,
+      "checksum": "13560",
+      "jsMedianMs": 570.56,
+      "jsMinMs": 445.2,
+      "jsMaxMs": 691.31,
+      "rustMedianMs": 595.97,
+      "rustMinMs": 395.69,
+      "rustMaxMs": 624.05,
+      "speedup": 0.96
+    },
+    {
+      "id": "docx_compare_large",
+      "nameEn": "DOCX Redline Compare (600 paras × 4)",
+      "nameKo": "대용량 DOCX 문서 비교 (600문단 × 4회)",
+      "detail": "10 sections, wide unanchored edit regions (O(N^2) region pairing)",
+      "rounds": 7,
+      "checksum": "11344",
+      "jsMedianMs": 1096.17,
+      "jsMinMs": 674.82,
+      "jsMaxMs": 1131.25,
+      "rustMedianMs": 533.1,
+      "rustMinMs": 397.67,
+      "rustMaxMs": 556.23,
+      "speedup": 2.06
+    },
+    {
+      "id": "ooxml_bind_namespaces",
+      "nameEn": "OOXML Namespace Repair (900 blocks × 60)",
+      "nameKo": "OOXML 네임스페이스 복구 (900블록 × 60회)",
+      "detail": "bindUnboundPrefixes on ~280KB WordprocessingML + DrawingML XML",
+      "rounds": 7,
+      "checksum": "15209520:891afc28f3a44507",
+      "jsMedianMs": 1606.73,
+      "jsMinMs": 1525.51,
+      "jsMaxMs": 1616.54,
+      "rustMedianMs": 447.13,
+      "rustMinMs": 236.27,
+      "rustMaxMs": 456.41,
+      "speedup": 3.59
+    },
+    {
+      "id": "mixed_office_pipeline",
+      "nameEn": "Mixed DOCX + PPTX Engine Pipeline",
+      "nameKo": "DOCX + PPTX 통합 오피스 파이프라인",
+      "detail": "parseDocx + compareDocuments + saveDocx + openPptx + buildRenderSlide",
+      "rounds": 7,
+      "checksum": "4041:26",
+      "jsMedianMs": 2769.41,
+      "jsMinMs": 2625.85,
+      "jsMaxMs": 3515.3,
+      "rustMedianMs": 2436.08,
+      "rustMinMs": 2022.11,
+      "rustMaxMs": 2721.7,
+      "speedup": 1.14
+    }
+  ]
+}
