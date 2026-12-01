@@ -17,7 +17,7 @@ concurrency:
 
 env:
   UPSTREAM_REPO: pblsketch/ieumoffice
-  UPSTREAM_REF: d85ea65
+  UPSTREAM_REF: d85ea6500084b4513e046d5528111032be8be0b6
 
 permissions:
   contents: write
